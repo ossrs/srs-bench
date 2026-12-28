@@ -376,7 +376,7 @@ brew install srt
 如果是Ubuntu，可以参考[Ubuntu](https://github.com/Haivision/srt/blob/master/docs/build/package-managers.md):
 
 ```bash
-apt-get install -y libsrt
+apt-get install -y libsrt-openssl-dev libssl-dev
 ```
 
 安装完libsrt后，直接编译srs-bench即可：
@@ -387,10 +387,10 @@ make
 
 ## Ubuntu Docker
 
-如果使用Ubuntu编译，推荐使用 `ossrs/srs:ubuntu20` 作为镜像编译，已经编译了openssl和libsrt，启动容器：
+如果使用Ubuntu编译，推荐使用 `ossrs/srs:ubuntu26` 作为镜像编译，已经编译了openssl和libsrt 1.5.7，启动容器：
 
 ```bash
-docker run --rm -it -v $(pwd):/g -w /g ossrs/srs:ubuntu20 make
+docker run --rm -it -v $(pwd):/g -w /g ossrs/srs:ubuntu26 make
 ```
 
 ## GoLand
